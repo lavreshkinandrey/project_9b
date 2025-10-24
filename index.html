@@ -1,0 +1,311 @@
+<html>
+<head>
+    <!-- Задаю кодировку UTF-8 -->
+    <meta charset="UTF-8">
+    <!-- оптимизация под мобильные устройства-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Опрос: Исследование и анализ актуальности веб-страниц</title>
+
+    <!-- Таблицы стилей CSS -->
+    <style>
+        /*Импорт гарнитуры шрифта */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+        /*применяю ко всему Документу*/
+        html {
+            /*задаю градиент с помощью функции*/
+            background: linear-gradient(rgb(55, 65, 118),
+                         rgb(21, 26, 49));
+            color: white;
+            font-family: "Inter", sans-serif;
+        }
+
+        a {
+            color: rgb(149, 188, 255);
+        }
+
+        hr {
+            max-width: min(80%, 700px);
+        }
+
+        .container {
+            background-color: rgba(164, 211, 219, 0.1);
+            /*скругление*/
+            border-radius: 5px;
+            min-height: 50px;
+            max-width: min(80%, 700px);
+            margin: 0 auto 15px auto;
+            padding: 10px;
+        }
+
+        .container-img {
+            margin-left: 20px;
+        }
+
+        .images {
+            width: 60%;
+            display: block;
+        }
+
+        .task-caption {
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            width: fit-content;
+            border-bottom: .5px rgba(255, 255, 255, 0.28) solid;
+            margin-bottom: 5px;
+        }
+
+        .img-caption {
+            margin-left: 15px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!--Центрирование-->
+    <center>
+    <h2>
+        Исследование и анализ актуальности веб-страниц
+    </h2>
+    </center>
+
+    <div class="container">
+        <span class="task-caption">Рассмотрите картинки двух веб-сайтов:</span>
+        <div class="container-img">
+            <img class="images" src="ruwiki.PNG" />
+            <span class="img-caption">1) Сайт <a href="https://ru.ruwiki.ru/">РуВики</a></span>
+        </div>
+        <div class="container-img">
+            <img class="images" src="wikipedia.PNG" />
+            <span class="img-caption">2) Сайт <a href="https://ru.wikipedia.org/">Wikipedia</a></span>
+        </div>
+    </div>
+
+    <div class="container">
+        <span class="task-caption">Пожалуйста, ответьте на вопросы:</span>
+        <span><i>* Все ответы обязательны</i></span>
+        <br><br>
+        <span class="task-caption">Какой критерий в веб-сайтах вам важнее всего?</span>
+        <span><i>* Максимальное кол-во пунктов: 2</i></span>
+        <form>
+            <input class="task1" type="checkbox" name="task1" id="answer1">
+            <label>Удобство и простота использования</label>
+            <br>
+
+            <input class="task1" type="checkbox" name="task1" id="answer2">
+            <label>Привлекательность</label>
+            <br>
+
+            <input class="task1" type="checkbox" name="task1" id="answer3">
+            <label>Полезность</label>
+            <br>
+
+            <input class="task1" type="checkbox" name="task1" id="answer4">
+            <label>Достоверность и доверие</label>
+            <br>
+
+            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
+        </form>
+
+        <span class="task-caption">Какая из двух предложенных веб-страниц, по вашему мнению, является наиболее простой в использовании?</span>
+        <form>
+            <input class="task2" type="radio" name="task2" id="answer1">
+            <label>Первая</label>
+            <br>
+            <input class="task2" type="radio" name="task2" id="answer2">
+            <label>Вторая</label>
+
+            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
+        </form>
+        <span class="task-caption">Смотря на представленный на иллюстрациях функционал, объясните, какая из двух страниц имеет наибольшее количество необходимых подобным порталам функций?</span>
+        <form>
+            <input class="task3" type="radio" name="task3" id="answer1">
+            <label>Первая</label>
+            <br>
+            <input class="task3" type="radio" name="task3" id="answer2">
+            <label>Вторая</label>
+
+            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
+        </form>
+        <span class="task-caption">Какая веб-страница кажется вам лучшей с эстетической точки зрения?</span>
+        <form>
+            <input class="task4" type="radio" name="task4" id="answer1">
+            <label>Первая</label>
+            <br>
+            <input class="task4" type="radio" name="task4" id="answer2">
+            <label>Вторая</label>
+
+            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
+        </form>
+        <span class="task-caption">Используя уже имеющиеся знания по представленным веб-сайтам, какой у вас вызывает больше всего доверия?</span>
+        <form>
+            <input class="task5" type="radio" name="task5" id="answer1">
+            <label>Первый</label>
+            <br>
+            <input class="task5" type="radio" name="task5" id="answer2">
+            <label>Второй</label>
+
+            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
+        </form>
+    </div>
+
+    <div class="container">
+        <span class="task-caption">Общее совпадение:</span>
+        <p id="summary">Ваши ответы совпадают с 0% опрошенных.</p>
+    </div>
+
+    <script>
+    const respondentsAnswers = {
+        task1: {
+            answer1: 6,
+            answer2: 6,
+            answer3: 8,
+            answer4: 5
+        },
+        task2: {
+            answer1: 5,
+            answer2: 1
+        },
+        task3: {
+            answer1: 3,
+            answer2: 3
+        },
+        task4: {
+            answer1: 5,
+            answer2: 3
+        },
+        task5: {
+            answer1: 1,
+            answer2: 4
+        }
+    };
+    var yourAnswersPercents = {
+        task1: 0,
+        task2: 0,
+        task3: 0,
+        task4: 0,
+        task5: 0
+    }
+
+    onLoadTask1();
+    onLoadRadioButtons();
+
+    function onLoadTask1() {
+        const checkboxes = document.querySelectorAll('.task1');
+        const maxSelections = 2;
+        
+        function handleCheckboxChange() {
+            const checkedCount = document.querySelectorAll('.task1:checked').length;
+            
+            if (checkedCount >= maxSelections) {
+                checkboxes.forEach(cb => {
+                    if (!cb.checked) {
+                        cb.disabled = true;
+                    }
+                });
+            } else {
+                checkboxes.forEach(cb => {
+                    cb.disabled = false;
+                });
+            }
+            
+            updateTaskPercentage('task1');
+            updateOverallPercentage();
+        }
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', handleCheckboxChange);
+        });
+    }
+
+    function onLoadRadioButtons() {
+        const radioGroups = ['task2', 'task3', 'task4', 'task5'];
+        
+        radioGroups.forEach(taskName => {
+            const radios = document.querySelectorAll(`.${taskName}`);
+            radios.forEach(radio => {
+                radio.addEventListener('change', function() {
+                    updateTaskPercentage(taskName);
+                    updateOverallPercentage();
+                });
+            });
+        });
+    }
+
+    function updateTaskPercentage(taskName) {
+        const percentageElement = document.querySelector(`.${taskName}`)?.closest('form')?.querySelector('p');
+        if (!percentageElement) return;
+        
+        const answers = respondentsAnswers[taskName];
+        if (!answers) return;
+        
+        const totalRespondents = Object.values(answers).reduce((sum, count) => sum + count, 0);
+        
+        if (taskName === 'task1') {
+
+            const selectedAnswers = [];
+            const checkboxes = document.querySelectorAll('.task1:checked');
+            
+            checkboxes.forEach(checkbox => {
+                selectedAnswers.push(checkbox.id);
+            });
+            
+            if (selectedAnswers.length === 0) {
+                percentageElement.textContent = 'Ваша точка зрения совпадает с 0% опрошенных.';
+                return;
+            }
+            
+            let totalSelectedCount = 0;
+            selectedAnswers.forEach(answerId => {
+                totalSelectedCount += answers[answerId] || 0;
+            });
+            
+            const averagePercentage = Math.round((totalSelectedCount / (selectedAnswers.length * totalRespondents)) * 100);
+            percentageElement.textContent = `Ваша точка зрения совпадает с ${averagePercentage}% опрошенных.`;
+
+            yourAnswersPercents.task1 = averagePercentage;
+            
+        } else {
+            
+            const selectedRadio = document.querySelector(`.${taskName}:checked`);
+            
+            if (!selectedRadio) {
+                percentageElement.textContent = 'Ваша точка зрения совпадает с 0% опрошенных.';
+                return;
+            }
+            
+            const answerId = selectedRadio.id;
+            const percentage = Math.round((answers[answerId] / totalRespondents) * 100);
+            percentageElement.textContent = `Ваша точка зрения совпадает с ${percentage}% опрошенных.`;
+
+            yourAnswersPercents[taskName] = percentage;
+        }
+    }
+
+    function updateOverallPercentage() {
+        const overallElement = document.querySelector('#summary');
+        
+        if (!overallElement) return;
+
+        var overallPercentage = 0;
+        Object.keys(yourAnswersPercents).forEach(key => {
+            overallPercentage += yourAnswersPercents[key];
+        })
+        overallPercentage /= Object.keys(yourAnswersPercents).length;
+        overallPercentage = Math.round(overallPercentage);
+        
+        overallElement.textContent = `Ваши ответы совпадают с ${overallPercentage}% опрошенных.`;
+    }
+
+    updateTaskPercentage('task1');
+    updateTaskPercentage('task2');
+    updateTaskPercentage('task3');
+    updateTaskPercentage('task4');
+    updateTaskPercentage('task5');
+    updateOverallPercentage();
+    </script>
+    
+</body>
+</html>
