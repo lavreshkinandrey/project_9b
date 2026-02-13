@@ -32,7 +32,6 @@
             background-color: rgba(164, 211, 219, 0.1);
             /*скругление*/
             border-radius: 5px;
-            min-height: 50px;
             max-width: min(80%, 700px);
             margin: 0 auto 15px auto;
             padding: 10px;
@@ -60,6 +59,34 @@
             margin-left: 15px;
         }
 
+        button {
+            border-radius: 5px;
+            background: linear-gradient(rgb(55, 65, 118),
+                         rgb(81, 94, 156));
+            color:white;
+            padding: 7px;
+            border: white solid 1px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: linear-gradient(rgb(75, 89, 158),
+                         rgb(126, 144, 236));
+        }
+        
+        .limit-reached {
+            color: #ff9999;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .error-message {
+            color: #ff9999;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
     </style>
 </head>
 <body>
@@ -71,7 +98,7 @@
     </h2>
     </center>
 
-    <div class="container">
+    <div class="container" id="images-container">
         <span class="task-caption">Рассмотрите картинки двух веб-сайтов:</span>
         <div class="container-img">
             <img class="images" src="ruwiki.PNG" />
@@ -83,104 +110,120 @@
         </div>
     </div>
 
-    <div class="container">
+    <div class="container" id="questions-container">
         <span class="task-caption">Пожалуйста, ответьте на вопросы:</span>
         <span><i>* Все ответы обязательны</i></span>
         <br><br>
-        <span class="task-caption">Какой критерий в веб-сайтах вам важнее всего?</span>
-        <span><i>* Максимальное кол-во пунктов: 2</i></span>
+        <span class="task-caption">1. Какой критерий в веб-сайтах вам важнее всего?</span>
+        <span><i>* Допустимое кол-во пунктов: 2</i></span>
         <form>
-            <input class="task1" type="checkbox" name="task1" id="answer1">
+            <input class="task1" type="checkbox" name="task1" value="answer1">
             <label>Удобство и простота использования</label>
             <br>
 
-            <input class="task1" type="checkbox" name="task1" id="answer2">
+            <input class="task1" type="checkbox" name="task1" value="answer2">
             <label>Привлекательность</label>
             <br>
 
-            <input class="task1" type="checkbox" name="task1" id="answer3">
+            <input class="task1" type="checkbox" name="task1" value="answer3">
             <label>Полезность</label>
             <br>
 
-            <input class="task1" type="checkbox" name="task1" id="answer4">
+            <input class="task1" type="checkbox" name="task1" value="answer4">
             <label>Достоверность и доверие</label>
             <br>
-
-            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
         </form>
 
-        <span class="task-caption">Какая из двух предложенных веб-страниц, по вашему мнению, является наиболее простой в использовании?</span>
+        <span class="task-caption">2. Какая из двух предложенных веб-страниц, по вашему мнению, является наиболее простой в использовании?</span>
         <form>
-            <input class="task2" type="radio" name="task2" id="answer1">
+            <input class="task2" type="radio" name="task2" value="answer1">
             <label>Первая</label>
             <br>
-            <input class="task2" type="radio" name="task2" id="answer2">
+            <input class="task2" type="radio" name="task2" value="answer2">
             <label>Вторая</label>
-
-            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
         </form>
-        <span class="task-caption">Смотря на представленный на иллюстрациях функционал, объясните, какая из двух страниц имеет наибольшее количество необходимых подобным порталам функций?</span>
+        <span class="task-caption">3. Смотря на представленный на иллюстрациях функционал, объясните, какая из двух страниц имеет наибольшее количество необходимых подобным порталам функций?</span>
         <form>
-            <input class="task3" type="radio" name="task3" id="answer1">
+            <input class="task3" type="radio" name="task3" value="answer1">
             <label>Первая</label>
             <br>
-            <input class="task3" type="radio" name="task3" id="answer2">
+            <input class="task3" type="radio" name="task3" value="answer2">
             <label>Вторая</label>
-
-            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
         </form>
-        <span class="task-caption">Какая веб-страница кажется вам лучшей с эстетической точки зрения?</span>
+        <span class="task-caption">4. Какая веб-страница кажется вам лучшей с эстетической точки зрения?</span>
         <form>
-            <input class="task4" type="radio" name="task4" id="answer1">
+            <input class="task4" type="radio" name="task4" value="answer1">
             <label>Первая</label>
             <br>
-            <input class="task4" type="radio" name="task4" id="answer2">
+            <input class="task4" type="radio" name="task4" value="answer2">
             <label>Вторая</label>
-
-            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
         </form>
-        <span class="task-caption">Используя уже имеющиеся знания по представленным веб-сайтам, какой у вас вызывает больше всего доверия?</span>
+        <span class="task-caption">5. Используя уже имеющиеся знания по представленным веб-сайтам, какой у вас вызывает больше всего доверия?</span>
         <form>
-            <input class="task5" type="radio" name="task5" id="answer1">
+            <input class="task5" type="radio" name="task5" value="answer1">
             <label>Первый</label>
             <br>
-            <input class="task5" type="radio" name="task5" id="answer2">
+            <input class="task5" type="radio" name="task5" value="answer2">
             <label>Второй</label>
-
-            <p>Ваша точка зрения совпадает с 0% опрошенных.</p>
         </form>
+
+        <span class="task-caption">Подведите итоги, нажав на кнопку ниже:</span>
+        <span id="whats-wrong" class="error-message"></span>
+        <br>
+        <button id="submit-btn">Закончить опрос</button>
     </div>
 
-    <div class="container">
+    <div class="container" id="overall">
         <span class="task-caption">Общее совпадение:</span>
         <p id="summary">Ваши ответы совпадают с 0% опрошенных.</p>
+        <p>Спасибо за прохождение опроса!</p>
+        <img class="images" src="opros.PNG" />
+        <span class="img-caption">- Результаты опроса</span>
+        <img>
     </div>
 
     <script>
+    // контейнер общего совпадения
+    var overallContainer = document.getElementById("overall");
+    
+    // Элементы для скрытия/показа
+    var imagesContainer = document.getElementById("images-container");
+    var questionsContainer = document.getElementById("questions-container");
+    var submitBtn = document.getElementById("submit-btn");
+    var errorMessage = document.getElementById("whats-wrong");
+    
+    //ответы респондентов для подсчёта
     const respondentsAnswers = {
         task1: {
             answer1: 6,
             answer2: 6,
             answer3: 8,
-            answer4: 5
+            answer4: 5,
+            total: 25 // cумма всех ответов
         },
         task2: {
             answer1: 5,
-            answer2: 1
+            answer2: 1,
+            total: 6
         },
         task3: {
             answer1: 3,
-            answer2: 3
+            answer2: 3,
+            total: 6
         },
         task4: {
             answer1: 5,
-            answer2: 3
+            answer2: 3,
+            total: 8
         },
         task5: {
             answer1: 1,
-            answer2: 4
+            answer2: 4,
+            total: 5
         }
     };
+    
+    // процент схожести для дальнейшего вычисления общего среднего процента
     var yourAnswersPercents = {
         task1: 0,
         task2: 0,
@@ -189,122 +232,146 @@
         task5: 0
     }
 
-    onLoadTask1();
-    onLoadRadioButtons();
-
-    function onLoadTask1() {
-        const checkboxes = document.querySelectorAll('.task1');
-        const maxSelections = 2;
-        
-        function handleCheckboxChange() {
-            const checkedCount = document.querySelectorAll('.task1:checked').length;
+    //cкрываем общий процент, пока не произошёл подсчёт
+    overallContainer.style.display = "none";
+    
+    // ограничение выбора до 2 вариантов в первом задании
+    const task1Checkboxes = document.querySelectorAll('.task1');
+    const maxSelections = 2;
+    
+    task1Checkboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            const checkedCheckboxes = document.querySelectorAll('.task1:checked');
             
-            if (checkedCount >= maxSelections) {
-                checkboxes.forEach(cb => {
+            if (checkedCheckboxes.length >= maxSelections) {
+                
+                // Отключаем все невыбранные галочки
+                task1Checkboxes.forEach(cb => {
                     if (!cb.checked) {
                         cb.disabled = true;
                     }
                 });
             } else {
-                checkboxes.forEach(cb => {
+                // активируем все кнопки-галочки
+                task1Checkboxes.forEach(cb => {
                     cb.disabled = false;
                 });
             }
             
-            updateTaskPercentage('task1');
-            updateOverallPercentage();
+            // Пересчитываем процент для задания 1
+            calculateTask1Percentage();
+        });
+    });
+    
+    // обработчики для всех радио-кнопок
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const taskName = this.className;
+            calculateRadioPercentage(taskName);
+        });
+    });
+    
+    // Функция для расчета процента для задания 1 (кнопки-чекбоксы)
+    function calculateTask1Percentage() {
+        const checkedCheckboxes = document.querySelectorAll('.task1:checked');
+        
+        if (checkedCheckboxes.length === 0) {
+            yourAnswersPercents.task1 = 0;
+            return;
         }
         
-        checkboxes.forEach(checkbox => {
-            checkbox.addEventListener('change', handleCheckboxChange);
+        let sumOfRespondents = 0;
+        checkedCheckboxes.forEach(checkbox => {
+            const value = checkbox.value;
+            sumOfRespondents += respondentsAnswers.task1[value] || 0;
         });
+        
+        // по формулле: P=(C1+C2+...+Ck)/(n*T)
+        const n = checkedCheckboxes.length;
+        const T = respondentsAnswers.task1.total;
+        
+        yourAnswersPercents.task1 = (sumOfRespondents / (n * T)) * 100;
     }
-
-    function onLoadRadioButtons() {
-        const radioGroups = ['task2', 'task3', 'task4', 'task5'];
+    
+    //Функция для расчета процента для радио-кнопок (задания 2-5)
+    function calculateRadioPercentage(taskName) {
+        const selectedRadio = document.querySelector(`.${taskName}:checked`);
         
-        radioGroups.forEach(taskName => {
-            const radios = document.querySelectorAll(`.${taskName}`);
-            radios.forEach(radio => {
-                radio.addEventListener('change', function() {
-                    updateTaskPercentage(taskName);
-                    updateOverallPercentage();
-                });
-            });
-        });
+        if (!selectedRadio) {
+            yourAnswersPercents[taskName] = 0;
+            return;
+        }
+        
+        const value = selectedRadio.value;
+        const T = respondentsAnswers[taskName].total;
+        
+        // по формуле: P=Cод.отв./T*100%
+        yourAnswersPercents[taskName] = (respondentsAnswers[taskName][value] / T) * 100;
     }
-
-    function updateTaskPercentage(taskName) {
-        const percentageElement = document.querySelector(`.${taskName}`)?.closest('form')?.querySelector('p');
-        if (!percentageElement) return;
+    
+    // функция проверки заполнения всех вопросов
+    function validateAllQuestions() {
+        errorMessage.style.display = "none";
+        errorMessage.textContent = "";
         
-        const answers = respondentsAnswers[taskName];
-        if (!answers) return;
+        // проверка задания 1 (должно быть выбрано 2 варианта)
+        const checkedTask1 = document.querySelectorAll('.task1:checked').length;
+        if (checkedTask1 < 2) {
+            errorMessage.textContent = "Вы не ответили на вопрос 1 (необходимо выбрать 2 варианта)";
+            errorMessage.style.display = "block";
+            return false;
+        }
         
-        const totalRespondents = Object.values(answers).reduce((sum, count) => sum + count, 0);
-        
-        if (taskName === 'task1') {
-
-            const selectedAnswers = [];
-            const checkboxes = document.querySelectorAll('.task1:checked');
-            
-            checkboxes.forEach(checkbox => {
-                selectedAnswers.push(checkbox.id);
-            });
-            
-            if (selectedAnswers.length === 0) {
-                percentageElement.textContent = 'Ваша точка зрения совпадает с 0% опрошенных.';
-                return;
-            }
-            
-            let totalSelectedCount = 0;
-            selectedAnswers.forEach(answerId => {
-                totalSelectedCount += answers[answerId] || 0;
-            });
-            
-            const averagePercentage = Math.round((totalSelectedCount / (selectedAnswers.length * totalRespondents)) * 100);
-            percentageElement.textContent = `Ваша точка зрения совпадает с ${averagePercentage}% опрошенных.`;
-
-            yourAnswersPercents.task1 = averagePercentage;
-            
-        } else {
-            
+        // Проверка заданий 2-5 (должна быть выбрана одна радио-кнопка)
+        for (let i = 2; i <= 5; i++) {
+            const taskName = `task${i}`;
             const selectedRadio = document.querySelector(`.${taskName}:checked`);
             
             if (!selectedRadio) {
-                percentageElement.textContent = 'Ваша точка зрения совпадает с 0% опрошенных.';
-                return;
+                errorMessage.textContent = `Вы не ответили на вопрос ${i}`;
+                errorMessage.style.display = "block";
+                return false;
             }
-            
-            const answerId = selectedRadio.id;
-            const percentage = Math.round((answers[answerId] / totalRespondents) * 100);
-            percentageElement.textContent = `Ваша точка зрения совпадает с ${percentage}% опрошенных.`;
-
-            yourAnswersPercents[taskName] = percentage;
         }
-    }
-
-    function updateOverallPercentage() {
-        const overallElement = document.querySelector('#summary');
         
-        if (!overallElement) return;
-
-        var overallPercentage = 0;
-        Object.keys(yourAnswersPercents).forEach(key => {
-            overallPercentage += yourAnswersPercents[key];
-        })
-        overallPercentage /= Object.keys(yourAnswersPercents).length;
-        overallPercentage = Math.round(overallPercentage);
-        
-        overallElement.textContent = `Ваши ответы совпадают с ${overallPercentage}% опрошенных.`;
+        return true;
     }
-
-    updateTaskPercentage('task1');
-    updateTaskPercentage('task2');
-    updateTaskPercentage('task3');
-    updateTaskPercentage('task4');
-    updateTaskPercentage('task5');
-    updateOverallPercentage();
+    
+    //Функция расчета общего процента
+    function calculateOverallPercentage() {
+        const sum = yourAnswersPercents.task1 + 
+                    yourAnswersPercents.task2 + 
+                    yourAnswersPercents.task3 + 
+                    yourAnswersPercents.task4 + 
+                    yourAnswersPercents.task5;
+        
+        return sum / 5;
+    }
+    
+    // Обработчик нажатия кнопки "Закончить опрос"
+    submitBtn.addEventListener('click', function() {
+        if (!validateAllQuestions()) {
+            return;
+        }
+        
+        // Пересчитываем все проценты на случай, если пользователь не выбирал некоторые ответы
+        calculateTask1Percentage();
+        for (let i = 2; i <= 5; i++) {
+            calculateRadioPercentage(`task${i}`);
+        }
+        
+        // Вычисляем общий процент
+        const overallPercentage = calculateOverallPercentage();
+        
+        // Обновляем текст результата
+        document.getElementById('summary').textContent = 
+            `Ваши ответы совпадают с ${overallPercentage.toFixed(1)}% опрошенных.`;
+        
+        // Показываем контейнер с результатом и скрываем остальное
+        overallContainer.style.display = "block";
+        imagesContainer.style.display = "none";
+        questionsContainer.style.display = "none";
+    });
     </script>
     
 </body>
